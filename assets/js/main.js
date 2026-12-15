@@ -6,7 +6,7 @@ jQuery(document).ready(function($) {
     
     $('.level-bar-inner').css('width', '0');
     
-    $(window).on('load', function() {
+    function animateLevelBars() {
 
         $('.level-bar-inner').each(function() {
         
@@ -18,7 +18,15 @@ jQuery(document).ready(function($) {
             
         });
 
-    });
+    }
+
+    // jQuery 3+ runs ready handlers asynchronously, so the window load
+    // event may already have fired by the time this code runs.
+    if (document.readyState === 'complete') {
+        animateLevelBars();
+    } else {
+        $(window).on('load', animateLevelBars);
+    }
    
     
 
